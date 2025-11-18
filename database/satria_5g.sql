@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 14, 2025 at 03:20 PM
+-- Generation Time: Nov 18, 2025 at 02:12 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -29,18 +29,22 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `agenda` (
   `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
   `keterangan` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `is_done` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `agenda`
 --
 
-INSERT INTO `agenda` (`id`, `keterangan`, `created_at`, `updated_at`) VALUES
-(1, 'gfgfgfggfgf', '2025-11-14 12:33:12', '2025-11-14 12:33:12'),
-(2, 'keterangan agenda', '2025-11-14 05:20:15', '2025-11-14 05:20:15');
+INSERT INTO `agenda` (`id`, `title`, `keterangan`, `created_at`, `updated_at`, `is_done`) VALUES
+(1, '', 'gfgfgfggfgf', '2025-11-14 12:33:12', '2025-11-14 12:33:12', ''),
+(2, '', 'keterangan agenda', '2025-11-14 05:20:15', '2025-11-14 05:20:15', ''),
+(3, '', 'keterangan agenda', '2025-11-17 05:06:03', '2025-11-17 05:06:03', ''),
+(4, 'Belajar Laravel', 'keterangan agenda', '2025-11-17 05:29:16', '2025-11-17 05:29:16', '');
 
 -- --------------------------------------------------------
 
@@ -136,7 +140,9 @@ CREATE TABLE `migrations` (
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (1, '0001_01_01_000000_create_users_table', 1),
 (2, '0001_01_01_000001_create_cache_table', 1),
-(3, '0001_01_01_000002_create_jobs_table', 1);
+(3, '0001_01_01_000002_create_jobs_table', 1),
+(4, '2025_11_17_132116_add_title_to_agenda_table', 2),
+(5, '2025_11_17_134154_add_is_done_to_agenda_table', 3);
 
 -- --------------------------------------------------------
 
@@ -259,7 +265,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `agenda`
 --
 ALTER TABLE `agenda`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -277,7 +283,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`

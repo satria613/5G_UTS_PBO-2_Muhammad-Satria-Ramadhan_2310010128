@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class agenda extends Model
 {
     protected $table = "agenda";
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'title',
+        'keterangan',
+        'is_done'
+    ];
+
+    public $timestamps = true;
 
 }
